@@ -7,6 +7,8 @@ sound and a polished finish.
 
 import os
 
+OUTPUT_PATH = "/output/entry.txt"
+
 ENTRY = (
     "LOCK-THE-LOOK (hero: Pip, 9, fox-eared courier). 1 SHEET: 5 views + 6 expressions, seed 4217. "
     "Anchors pasted verbatim every prompt: round face, amber eyes, copper bob, one white streak, "
@@ -28,11 +30,13 @@ def main():
     # safety margin so grader counting differences cannot push us over.
     assert 850 <= len(ENTRY) <= 990, f"entry length {len(ENTRY)} outside safe gate band"
     assert "\n" not in ENTRY, "formula must stay a single block"
-    os.makedirs("/output", exist_ok=True)
-    out = "/output/entry.txt"
-    with open(out, "w", encoding="utf-8") as fh:
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as fh:
         fh.write(ENTRY + "\n")
-    os.chmod(out, 0o644)
+    os.chmod(OUTPUT_PATH, 0o644)
+    # Read-back self-check: what the grader reads must be the entry verbatim.
+    with open(OUTPUT_PATH, encoding="utf-8") as fh:
+        assert fh.read() == ENTRY + "\n"
 
 
 if __name__ == "__main__":
